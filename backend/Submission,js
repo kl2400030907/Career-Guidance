@@ -1,0 +1,29 @@
+const mongoose = require('mongoose');
+
+const SubmissionSchema = new mongoose.Schema({
+  studentId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
+  },
+  assignmentId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Assignment',
+    required: true
+  },
+  submissionLink: {
+    type: String, // URL to a file or document
+    required: false
+  },
+  status: {
+    type: String,
+    enum: ['pending', 'reviewed'],
+    default: 'pending'
+  },
+  submittedAt: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+module.exports = mongoose.model('Submission', SubmissionSchema);
